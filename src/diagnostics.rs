@@ -778,8 +778,7 @@ pub fn build_diagnostics(
         .map(|&id| {
             let mut scores: Vec<f32> = ranked_candidates
                 .get(id)
-                .map(|v| v.iter().map(|&(_, _, display)| display).collect())
-                .unwrap_or_default();
+                .map_or_default(|v| v.iter().map(|&(_, _, display)| display).collect());
             scores.sort_unstable_by(|a, b| {
                 b.partial_cmp(a).expect("Should be able to compare floats")
             });
